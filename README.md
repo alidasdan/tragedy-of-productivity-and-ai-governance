@@ -79,16 +79,21 @@ Lean's standard ones (`propext`, `Classical.choice`, `Quot.sound`).
 - **The two developments are independent.** They were written separately,
   with different definitions, and neither uses the other. They agree on every
   result that both contain.
-- **The Lean development is complete from first principles.** It constructs
-  the real numbers and proves that they are complete, so nothing about them is
-  assumed. It contains no `sorry` and no added axiom.
-- **The Dafny development has one stated boundary.** Dafny cannot prove two
-  standard facts of real analysis: that a bounded discounted sum has a value
-  (used for Proposition 8) and that a positive number has a fifth root (used
-  for the Index). The Dafny proofs of Proposition 8 are stated with truncated
-  values, and with the textbook definition under the explicit hypothesis that
-  discounted values exist; `dafny/README.md` describes this exactly. It
-  contains no `assume` and no axiom.
+- **The Lean development proves the analytic facts it needs.** It constructs
+  the real numbers, proves that they are complete, and from that the existence
+  of discounted values and of positive fifth roots. It uses only Lean's
+  standard logical foundations (`propext`, `Classical.choice`, `Quot.sound`),
+  with no `sorry` and no added axiom.
+- **The Dafny development has one stated boundary.** Two textbook facts of
+  real analysis are not proved in it: that a bounded discounted sum has a
+  value (Proposition 8) and that a positive number has a fifth root (the
+  Index). Proposition 8 is proved with truncated values, which needs neither;
+  its formulation with infinite-horizon discounted values carries the explicit
+  hypothesis that those values exist. The Index results (uniqueness, order,
+  rounding of each printed value) hold for any positive root of the defining
+  equation; that such a root exists in general is not proved, and the exact
+  integer roots are exhibited. `dafny/README.md` describes this exactly. The
+  files contain no `assume` and no axiom.
 - **Negative controls.** `dafny/NegativeControls.dfy` holds sixteen false
   variants of the results, each with a hypothesis dropped or a conclusion
   strengthened. The script requires Dafny to reject every one, and each is

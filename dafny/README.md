@@ -3,7 +3,7 @@
 Dafny proofs of every formal result in the paper (see `../doc/`), with both directions of
 every "if and only if", subject to one stated boundary: two facts of real
 analysis (that a bounded discounted sum has a value, and that a positive
-number has a fifth root) are not provable in Dafny and are not proved here.
+number has a fifth root) are not proved in this Dafny development.
 They touch Proposition 8 and the Index arithmetic only; see "Statement audit"
 and "What is not proved here".
 
@@ -123,8 +123,9 @@ equivalence are both true and both false, so that it is not true vacuously.
 equivalences with the textbook definition (each strategy has a discounted
 value and none has a higher one). They are proved from the first three under
 one named hypothesis, `DiscountedValuesExist`: that discounted values exist.
-That is a standard fact of real analysis which Dafny cannot prove, and it is
-the only step of Proposition 8 not machine-checked in these files. The Lean
+That is a standard fact of real analysis which is not proved in this Dafny
+development, and it is the only step of Proposition 8 not machine-checked in
+these files. The Lean
 formalization in `../lean/` constructs the real numbers and proves that step,
 so it has no such boundary. The two developments are independent proofs with
 different definitions; they are not one joined proof. Nothing of this kind
@@ -192,7 +193,7 @@ S is the sum of the five grades. Each printed value v is proved as a rounding:
 ## What is not proved here
 
 Two analytic facts lie outside these files. Both are elementary consequences
-of the completeness of the real numbers, which Dafny does not provide. They
+of the completeness of the real numbers, which these files do not use. They
 are boundaries of the machine proof, and are stated here so that nobody reads
 more into "verified" than is there.
 
@@ -258,7 +259,7 @@ problem: every assertion is verified on its own.
 
 The Lean 4 formalization in `../lean/` was written independently of these
 files, with its own definitions. It constructs the real numbers, so the two
-analytic facts that Dafny cannot prove (existence of discounted values,
+analytic facts that are not proved in the Dafny files (existence of discounted values,
 existence of the fifth root) are proved there, inside one system and for the
 same theorems. The Dafny files remain an independent second proof; the two
 agree on every result both contain.
