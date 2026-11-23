@@ -1,0 +1,6 @@
+name = "v5_lean"
+version = "0.1.0"
+defaultTargets = ["V5Lean"]
+
+[[lean_lib]]
+name = "V5Lean"

@@ -1,3 +1,28 @@
+## This repository: outputs of the proof tools
+# Lean / Lake build directory
+.lake/
+# logs written by dafny/verify.sh (one per proof file and per negative control)
+dafny/logs/
+# files Dafny writes when asked to compile or translate
+*.dll
+*.pdb
+*.runtimeconfig.json
+*.deps.json
+*.bpl
+
+## Operating system and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+## Python (helper scripts, if any)
+__pycache__/
+*.pyc
+
+## LaTeX (only the paper's PDF is kept, in doc/; these rules are a safeguard)
 ## Core latex/pdflatex auxiliary files:
 *.aux
 *.lof
