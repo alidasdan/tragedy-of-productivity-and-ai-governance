@@ -1,4 +1,4 @@
-# The Tragedy of Productivity and AI Governance: machine-checked proofs
+# The Tragedy of Productivity and AI Governance: Machine-Checked Proofs in Dafny and Lean 4
 
 Formal proofs of the theoretical results of the paper
 
@@ -6,10 +6,11 @@ Formal proofs of the theoretical results of the paper
 > Coordination Failures in Labor Markets and AI Governance*,
 > [arXiv:2512.05995](https://arxiv.org/abs/2512.05995).
 
-Every numbered result of the paper is proved twice, in two independent
-developments: once in [Dafny](https://dafny.org) and once in
-[Lean 4](https://lean-lang.org). Every "if and only if" is proved in both
-directions.
+Every numbered result of the paper is proved in [Lean 4](https://lean-lang.org)
+and, in a separate and independent development, in [Dafny](https://dafny.org),
+the latter with the qualifications described
+[below](#what-machine-checked-does-and-does-not-mean-here). Every "if and only
+if" is proved in both directions.
 
 | Directory | Contents |
 |---|---|
