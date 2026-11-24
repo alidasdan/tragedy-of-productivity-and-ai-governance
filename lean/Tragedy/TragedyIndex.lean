@@ -1,4 +1,4 @@
-import V5Lean.OrderedField
+import Tragedy.OrderedField
 
 /-!
 # Tragedy Index and Section 3.6 / Table 2 Arithmetic
@@ -20,7 +20,7 @@ the paper:
 - Complete strict ranking of Table 2 domains.
 -/
 
-namespace V5Lean
+namespace Tragedy
 open OrderedField CompleteOrderedField
 
 namespace TragedyIndex
@@ -702,4 +702,4 @@ theorem table2_all_values_and_ranking :
 
 end IndexTheorems
 end TragedyIndex
-end V5Lean
+end Tragedy

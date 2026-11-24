@@ -15,7 +15,7 @@ if" is proved in both directions.
 | Directory | Contents |
 |---|---|
 | [`dafny/`](dafny/) | Dafny proofs, a script that runs them, and negative controls |
-| [`lean/`](lean/) | Lean 4 formalization, with no external dependencies |
+| [`lean/`](lean/) | Lean 4 formalization, with no external dependencies, and a script that builds and checks it |
 | [`doc/`](doc/) | The paper (PDF) |
 
 ## Which version of the paper
@@ -27,7 +27,7 @@ differently and number the results differently; the paper's Remark
 
 ## What is proved
 
-| Result in the paper | Dafny (`dafny/`) | Lean (`lean/V5Lean/`) |
+| Result in the paper | Dafny (`dafny/`) | Lean (`lean/Tragedy/`) |
 |---|---|---|
 | Theorem 7(a): when universal defection, and when universal cooperation, is a Nash equilibrium | `Games.dfy`: `Thm7a_AllDefect`, `Thm7a_AllCooperate` | `StageGame.lean`: `thm_main_a_allD`, `thm_main_a_allC` |
 | Theorem 7(b): dominance and Pareto-inefficiency give a unique equilibrium, in pure or mixed strategies, that is strict and Pareto-dominated | `Games.dfy`: `Thm7b` | `StageGame.lean`: `thm_main_b` |
@@ -68,12 +68,18 @@ rejected. Expected: 660 checks verified, 0 errors, across 12 files, and 16 of
 
 ```sh
 cd lean
-lake build
+./verify.sh            # build, then check the axioms; a few seconds
+./verify.sh --clean    # delete earlier build results first and rebuild everything
 ```
 
-Expected: `Build completed successfully`, with no error or warning. The build
-also prints the axioms that each of the 59 listed theorems depends on: only
-Lean's standard ones (`propext`, `Classical.choice`, `Quot.sound`).
+The script uses `lake` from the `PATH`, or the executable named by
+`LAKE=/path/to/lake`. It exits with status 0 only if the library builds with
+no error and no warning, each of the 59 listed theorems depends on no axiom
+other than Lean's standard ones (`propext`, `Classical.choice`, `Quot.sound`),
+no source file declares an axiom, and the axiom check flags a planted `sorry`
+and a planted axiom. Expected: `4 passed, 0 failed`. Running `lake build`
+alone also builds the library and prints the axioms of each theorem, without
+checking them.
 
 ## What "machine-checked" does and does not mean here
 

@@ -1,4 +1,4 @@
-import V5Lean.OrderedField
+import Tragedy.OrderedField
 
 /-!
 # Concrete Construction of the Real Numbers (`CompleteOrderedField Real`)
@@ -14,7 +14,7 @@ the infinite-horizon repeated-game theorems (Proposition 8) and fifth-root
 Tragedy Index theorems (Section 3.6).
 -/
 
-namespace V5Lean
+namespace Tragedy
 open OrderedField
 
 namespace RealConst
@@ -1021,4 +1021,4 @@ noncomputable instance : CompleteOrderedField Real where
   exists_lub := exists_lub
 
 end Real
-end V5Lean
+end Tragedy

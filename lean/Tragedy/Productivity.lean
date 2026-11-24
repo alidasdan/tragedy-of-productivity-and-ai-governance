@@ -1,6 +1,6 @@
-import V5Lean.OrderedField
-import V5Lean.StageGame
-import V5Lean.RepeatedGame
+import Tragedy.OrderedField
+import Tragedy.StageGame
+import Tragedy.RepeatedGame
 
 /-!
 # Productivity Competition Model: Propositions 9 & 12, Example 10, Corollary 11,
@@ -30,7 +30,7 @@ Formalizes every theoretical result in Section 4 of the paper:
   for both firms and workers, plus strict monotonicity of restraint gains in `α` (Section 4.3.4).
 -/
 
-namespace V5Lean
+namespace Tragedy
 open OrderedField CompleteOrderedField
 
 /-- Parameters of the `n`-firm productivity competition model (Section 4.2). -/
@@ -1898,4 +1898,4 @@ theorem temptation_ratio_converges {α κ ε : R} (hα : 1 < α) (hκ : 0 < κ) 
   exact hmul
 
 end CompleteConvergence
-end V5Lean
+end Tragedy

@@ -1,6 +1,6 @@
-name = "v5_lean"
+name = "tragedy"
 version = "0.1.0"
-defaultTargets = ["V5Lean"]
+defaultTargets = ["Tragedy"]
 
 [[lean_lib]]
-name = "V5Lean"
+name = "Tragedy"

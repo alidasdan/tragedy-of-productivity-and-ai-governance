@@ -1,9 +1,9 @@
-import V5Lean.OrderedField
-import V5Lean.Real
-import V5Lean.StageGame
-import V5Lean.RepeatedGame
-import V5Lean.TragedyIndex
-import V5Lean.Productivity
+import Tragedy.OrderedField
+import Tragedy.Real
+import Tragedy.StageGame
+import Tragedy.RepeatedGame
+import Tragedy.TragedyIndex
+import Tragedy.Productivity
 
 /-!
 # Master Verification File for All Theoretical Results in the paper
@@ -15,7 +15,7 @@ the axiom dependencies of every top-level theorem to confirm zero `sorry`
 (`sorryAx`) and zero custom axioms.
 -/
 
-namespace V5Lean
+namespace Tragedy
 open OrderedField CompleteOrderedField
 
 /-! ### Concrete Non-Vacuity Witnesses over `Real` (Both Sides of `iff`) -/
@@ -278,4 +278,4 @@ end RealWitnesses
 #print axioms ProductivityModel.restraint_gain_mono_alpha
 #print axioms restraint_gain_converges_alpha
 
-end V5Lean
+end Tragedy

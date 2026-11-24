@@ -3,6 +3,8 @@
 .lake/
 # logs written by dafny/verify.sh (one per proof file and per negative control)
 dafny/logs/
+# logs written by lean/verify.sh (one per step)
+lean/logs/
 # files Dafny writes when asked to compile or translate
 *.dll
 *.pdb

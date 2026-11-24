@@ -1,4 +1,4 @@
-import V5Lean.OrderedField
+import Tragedy.OrderedField
 
 /-!
 # Stage-Game Framework, Mixed Strategies, Theorem 7, and Section 3.7 Measures
@@ -18,7 +18,7 @@ Formalizes:
   - Price of Anarchy counterexample (`T=10, R=3, P=1, S=0`): `U_coop / U_nash = 3`, `PoA = 5`
 -/
 
-namespace V5Lean
+namespace Tragedy
 open OrderedField
 
 inductive Action where
@@ -1255,4 +1255,4 @@ theorem three_player_uniform_not_C3 :
     exact not_le_of_lt h1 zero_le_one
 
 end StageGameTheory
-end V5Lean
+end Tragedy

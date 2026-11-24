@@ -18,7 +18,7 @@ We formalize:
    confirming non-vacuity and enabling concrete rational checks.
 -/
 
-namespace V5Lean
+namespace Tragedy
 
 class OrderedField (R : Type) where
   zero : R
@@ -1542,4 +1542,4 @@ instance : OrderedField Rat where
     exact Rat.add_le_add_right.mpr h
   mul_nonneg := fun _ _ h1 h2 => Rat.mul_nonneg h1 h2
 
-end V5Lean
+end Tragedy

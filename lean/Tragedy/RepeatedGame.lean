@@ -1,5 +1,5 @@
-import V5Lean.OrderedField
-import V5Lean.StageGame
+import Tragedy.OrderedField
+import Tragedy.StageGame
 
 /-!
 # Infinitely Repeated Games and Proposition 8 (`prop:trigger`)
@@ -23,7 +23,7 @@ Formalizes the full infinite-horizon discounted repeated game with:
      path exists iff `(1 - δ) * G_i ≤ δ * v_i` for every `i`.
 -/
 
-namespace V5Lean
+namespace Tragedy
 open OrderedField CompleteOrderedField
 
 section Bounds
@@ -2297,4 +2297,4 @@ theorem harsher_punishment_sustains_cooperation :
   exact ⟨hδ0, hδ1, hDne, hC4, hfloor_fails, htrig_not, hcyc_ppe, hcyc_onpath⟩
 
 end HarsherPunishment
-end V5Lean
+end Tragedy
