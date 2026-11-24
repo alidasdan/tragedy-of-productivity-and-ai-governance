@@ -7,7 +7,8 @@ number has a fifth root) are not proved in this Dafny development.
 They touch Proposition 8 and the Index arithmetic only; see "Statement audit"
 and "What is not proved here".
 
-Run everything:
+The proof files are in [`src/`](src/); the file names below refer to that
+directory. Run everything:
 
 ```sh
 ./verify.sh            # about 1 minute

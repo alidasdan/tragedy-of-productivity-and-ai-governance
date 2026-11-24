@@ -1,4 +1,4 @@
-import Tragedy.OrderedField
+import OrderedField
 
 /-!
 # Concrete Construction of the Real Numbers (`CompleteOrderedField Real`)

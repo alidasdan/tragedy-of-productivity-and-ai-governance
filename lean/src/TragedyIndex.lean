@@ -1,4 +1,4 @@
-import Tragedy.OrderedField
+import OrderedField
 
 /-!
 # Tragedy Index and Section 3.6 / Table 2 Arithmetic

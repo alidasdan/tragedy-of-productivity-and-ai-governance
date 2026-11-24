@@ -1,9 +1,9 @@
-import Tragedy.OrderedField
-import Tragedy.Real
-import Tragedy.StageGame
-import Tragedy.RepeatedGame
-import Tragedy.TragedyIndex
-import Tragedy.Productivity
+import OrderedField
+import Real
+import StageGame
+import RepeatedGame
+import TragedyIndex
+import Productivity
 
 /-!
 # Master Verification File for All Theoretical Results in the paper

@@ -15,6 +15,9 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 
+# Directory that holds the .dfy files, relative to this script.
+SRC=src
+
 # Dafny: $DAFNY if set, else "dafny" on the PATH, else ~/dafny/dafny.
 if [ -z "${DAFNY:-}" ]; then
   if command -v dafny >/dev/null 2>&1; then DAFNY=dafny
@@ -29,8 +32,9 @@ FILES="Games Theorem7cd Repeated PublicMonitoring PerfectMonitoring HarsherPunis
 ProductivityAlgebra ProductivityModel ProductivityExample ProductivityCorollary Measures \
 Witnesses"
 
-LOGS=logs
+LOGS="$PWD/logs"
 mkdir -p "$LOGS"
+cd "$SRC"
 
 pass=0; fail=0; total=0
 ok()  { printf '  PASS  %s\n' "$1"; pass=$((pass+1)); }

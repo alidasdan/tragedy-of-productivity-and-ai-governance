@@ -2,5 +2,8 @@ name = "tragedy"
 version = "0.1.0"
 defaultTargets = ["Tragedy"]
 
+# The source files are in src/, one module per file, side by side.
 [[lean_lib]]
 name = "Tragedy"
+srcDir = "src"
+roots = ["Tragedy", "OrderedField", "Productivity", "Real", "RepeatedGame", "StageGame", "TragedyIndex"]

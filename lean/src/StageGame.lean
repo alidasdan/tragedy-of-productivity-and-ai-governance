@@ -1,4 +1,4 @@
-import Tragedy.OrderedField
+import OrderedField
 
 /-!
 # Stage-Game Framework, Mixed Strategies, Theorem 7, and Section 3.7 Measures

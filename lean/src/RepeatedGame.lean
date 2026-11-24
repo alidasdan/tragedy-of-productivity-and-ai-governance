@@ -1,5 +1,5 @@
-import Tragedy.OrderedField
-import Tragedy.StageGame
+import OrderedField
+import StageGame
 
 /-!
 # Infinitely Repeated Games and Proposition 8 (`prop:trigger`)

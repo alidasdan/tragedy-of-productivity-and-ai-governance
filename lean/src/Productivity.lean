@@ -1,6 +1,6 @@
-import Tragedy.OrderedField
-import Tragedy.StageGame
-import Tragedy.RepeatedGame
+import OrderedField
+import StageGame
+import RepeatedGame
 
 /-!
 # Productivity Competition Model: Propositions 9 & 12, Example 10, Corollary 11,

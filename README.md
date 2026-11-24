@@ -14,8 +14,8 @@ if" is proved in both directions.
 
 | Directory | Contents |
 |---|---|
-| [`dafny/`](dafny/) | Dafny proofs, a script that runs them, and negative controls |
-| [`lean/`](lean/) | Lean 4 formalization, with no external dependencies, and a script that builds and checks it |
+| [`dafny/`](dafny/) | Dafny proofs and negative controls in [`src/`](dafny/src/), and a script that runs them |
+| [`lean/`](lean/) | Lean 4 formalization in [`src/`](lean/src/), with no external dependencies, and a script that builds and checks it |
 | [`doc/`](doc/) | The paper (PDF) |
 
 ## Which version of the paper
@@ -27,7 +27,7 @@ differently and number the results differently; the paper's Remark
 
 ## What is proved
 
-| Result in the paper | Dafny (`dafny/`) | Lean (`lean/Tragedy/`) |
+| Result in the paper | Dafny (`dafny/src/`) | Lean (`lean/src/`) |
 |---|---|---|
 | Theorem 7(a): when universal defection, and when universal cooperation, is a Nash equilibrium | `Games.dfy`: `Thm7a_AllDefect`, `Thm7a_AllCooperate` | `StageGame.lean`: `thm_main_a_allD`, `thm_main_a_allC` |
 | Theorem 7(b): dominance and Pareto-inefficiency give a unique equilibrium, in pure or mixed strategies, that is strict and Pareto-dominated | `Games.dfy`: `Thm7b` | `StageGame.lean`: `thm_main_b` |
@@ -68,12 +68,12 @@ rejected. Expected: 660 checks verified, 0 errors, across 12 files, and 16 of
 
 ```sh
 cd lean
-./verify.sh            # build, then check the axioms; a few seconds
-./verify.sh --clean    # delete earlier build results first and rebuild everything
+./verify.sh            # rebuild from the sources, then check the axioms; a few seconds
 ```
 
 The script uses `lake` from the `PATH`, or the executable named by
-`LAKE=/path/to/lake`. It exits with status 0 only if the library builds with
+`LAKE=/path/to/lake`. Every run deletes the results of earlier builds and
+rebuilds from the sources. It exits with status 0 only if the library builds with
 no error and no warning, each of the 59 listed theorems depends on no axiom
 other than Lean's standard ones (`propext`, `Classical.choice`, `Quot.sound`),
 no source file declares an axiom, and the axiom check flags a planted `sorry`
@@ -101,7 +101,7 @@ checking them.
   equation; that such a root exists in general is not proved, and the exact
   integer roots are exhibited. `dafny/README.md` describes this exactly. The
   files contain no `assume` and no axiom.
-- **Negative controls.** `dafny/NegativeControls.dfy` holds sixteen false
+- **Negative controls.** `dafny/src/NegativeControls.dfy` holds sixteen false
   variants of the results, each with a hypothesis dropped or a conclusion
   strengthened. The script requires Dafny to reject every one, and each is
   paired with a proved counterexample.

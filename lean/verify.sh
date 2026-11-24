@@ -3,9 +3,11 @@
 #  verify.sh -- build the Lean 4 formalization of the theoretical results of
 #  the paper and check which axioms the proofs depend on.
 #
-#  Usage:   ./verify.sh           build (reusing earlier build results), then check
-#           ./verify.sh --clean   delete the build results first and rebuild
-#                                 everything from the sources
+#  Usage:   ./verify.sh
+#
+#  Every run deletes the results of earlier builds and rebuilds the library
+#  from the sources, so nothing is taken on trust from a previous run.  It
+#  takes a few seconds.
 #
 #  Override the tool location if yours differs:
 #           LAKE=/path/to/lake ./verify.sh
@@ -22,8 +24,10 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 
-# The library: its root file is $LIB.lean and its modules are in $LIB/.
-LIB=Tragedy
+# The root file, which imports every module and lists the theorems with
+# `#print axioms`, and all the source files.
+ROOT=src/Tragedy.lean
+SOURCES="src/*.lean"
 # The only axioms a proof may depend on (Lean's standard logical foundations).
 STANDARD="propext Classical.choice Quot.sound"
 
@@ -34,12 +38,7 @@ if [ -z "${LAKE:-}" ]; then
   else LAKE=lake
   fi
 fi
-CLEAN=0
-case "${1:-}" in
-  "") ;;
-  --clean) CLEAN=1 ;;
-  *) echo "usage: ./verify.sh [--clean]"; exit 2 ;;
-esac
+if [ "$#" -ne 0 ]; then echo "usage: ./verify.sh   (no options)"; exit 2; fi
 
 LOGS=logs
 mkdir -p "$LOGS"
@@ -77,12 +76,10 @@ echo "Lean: $("$LAKE" env lean --version 2>&1 | head -1)"
 echo "Lake: $("$LAKE" --version 2>&1 | head -1)"
 
 echo
-echo "1. Build"
+echo "1. Build (from the sources; earlier build results are deleted first)"
 # Passes only if Lake exits with status 0, reports a successful build, and
 # prints no error and no warning.
-if [ "$CLEAN" -eq 1 ]; then
-  "$LAKE" clean > "$LOGS/clean.log" 2>&1 || { bad "lake clean -- see $LOGS/clean.log"; }
-fi
+"$LAKE" clean > "$LOGS/clean.log" 2>&1 || bad "lake clean -- see $LOGS/clean.log"
 "$LAKE" build > "$LOGS/build.log" 2>&1; rc=$?
 nwarn=$(grep -cE "^warning:" "$LOGS/build.log")
 nerr=$(grep -cE "^error:" "$LOGS/build.log")
@@ -97,13 +94,13 @@ fi
 echo
 echo "2. Axioms that the listed theorems depend on"
 # The root file ends with one `#print axioms` command per theorem.  It is
-# checked again here, on its own, so that the report does not depend on what
-# an earlier build left behind.  Passes only if Lean exits with status 0 and
+# checked again here, on its own, so that the output is exactly the reports
+# of those commands.  Passes only if Lean exits with status 0 and
 # prints no error or warning, there is one report per command, and no report
 # names an axiom other than the standard ones (`sorryAx`, which stands for
 # `sorry`, is not one of them).
-ncmd=$(grep -cE '^#print axioms ' "$LIB.lean")
-"$LAKE" env lean "$LIB.lean" > "$LOGS/axioms.log" 2>&1; rc=$?
+ncmd=$(grep -cE '^#print axioms ' "$ROOT")
+"$LAKE" env lean "$ROOT" > "$LOGS/axioms.log" 2>&1; rc=$?
 nrep=$(reports "$LOGS/axioms.log")
 extra=$(nonstandard "$LOGS/axioms.log" | tr '\n' ' ' | sed 's/ $//')
 if [ "$rc" -eq 0 ] && [ "$ncmd" -gt 0 ] && [ "$nrep" -eq "$ncmd" ] && [ -z "$extra" ] \
@@ -118,8 +115,8 @@ echo "3. Axiom declarations in the sources"
 # Step 2 covers the listed theorems; this covers every file: none may declare
 # an axiom at all.
 decl=$(grep -nE '^[[:space:]]*((private|protected|noncomputable|unsafe)[[:space:]]+)*axiom[[:space:]]' \
-         "$LIB.lean" "$LIB"/*.lean)
-nfiles=$(ls "$LIB.lean" "$LIB"/*.lean | wc -l | tr -d ' ')
+         $SOURCES)
+nfiles=$(ls $SOURCES | wc -l | tr -d ' ')
 if [ -z "$decl" ]; then
   ok "$nfiles source files: no axiom declared"
 else
