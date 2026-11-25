@@ -152,7 +152,7 @@ lemma NC14_OneGradeDoubles(x: real, y: real, S: nat)
   OneGradeUp(x, y, S);
 }
 
-// NC15.  Table 2 with a wrong value: the AI governance Index rounds to 4,000.
+// NC15.  Table 3 with a wrong value: the AI governance Index rounds to 4,000.
 lemma NC15_WrongIndex(x: real)
   requires IsIndex(x, 18)
   ensures 3999.5 <= x < 4000.5

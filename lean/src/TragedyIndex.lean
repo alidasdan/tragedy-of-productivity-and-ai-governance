@@ -1,9 +1,9 @@
 import OrderedField
 
 /-!
-# Tragedy Index and Section 3.6 / Table 2 Arithmetic
+# Tragedy Index and Section 3.6 / Table 3 Arithmetic
 
-Formalizes every mathematical and arithmetic claim of Section 3.6 and Table 2 of
+Formalizes every mathematical and arithmetic claim of Section 3.6 and Table 3 of
 the paper:
 - **Existence and uniqueness of positive fifth roots** in any `CompleteOrderedField R`
   (proved from Dedekind completeness — no external library or axioms).
@@ -11,13 +11,13 @@ the paper:
 - Product identity `∏_k 10^(g_k) = 10^(∑_k g_k)` and zero-absent rule (`absent_gives_zero`).
 - Uniqueness and strict order equivalence `S1 < S2 ↔ ι1 < ι2` (`index_order_iff`).
 - Exact values for grade sums 10 (`100`) and 15 (`1,000`).
-- Every rounded value printed in Table 2 (`100, 1000, 158, 398, 40, 16, 251, 3981`)
+- Every rounded value printed in Table 3 (`100, 1000, 158, 398, 40, 16, 251, 3981`)
   and the illustrative current-AI profile `(H,H,H,H,E)` (`1585`), verified via
   `(v - 1/2)^5 ≤ 10^S < (v + 1/2)^5`.
 - One-grade multiplier `10^(1/5) ∈ (1.58, 1.59)` ("about 1.58").
 - AI Governance vs next-highest ratio `10^(3/5) ∈ (3.98, 3.99)` ("about four times").
 - One Extreme + four Lows: geometric mean in `(39.5, 40.5)` ("about 40"), arithmetic mean `2008` ("about 2,000").
-- Complete strict ranking of Table 2 domains.
+- Complete strict ranking of Table 3 domains.
 -/
 
 namespace Tragedy
@@ -334,7 +334,7 @@ theorem fifthRoot_div {A B : R} (hA : 0 < A) (hB : 0 < B) :
 
 end FifthRoot
 
-/-! ### Tragedy Index Definition, Table 2 Grades, and All Section 3.6 Claims -/
+/-! ### Tragedy Index Definition, Table 3 Grades, and All Section 3.6 Claims -/
 
 /-- Qualitative intensity grades for Conditions C1–C5 (Section 3.6). -/
 inductive Grade where
@@ -637,8 +637,8 @@ theorem one_extreme_four_low :
     repeat rw [← ofNat_add]
     rw [← ofNat_mul]
 
-/-- **Table 2 Complete Rounding & Ranking Verification:**
-    Verifies every single printed Index value in Table 2 (Hockey Helmets `16`,
+/-- **Table 3 Complete Rounding & Ranking Verification:**
+    Verifies every single printed Index value in Table 3 (Hockey Helmets `16`,
     Public Goods `40`, Commons `100`, Space Debris `158`, Productivity `251`,
     Antibiotics `398`, Security/Bank Runs/Climate `1000`, illustrative current AI `1585`,
     Transformative AI Governance `3981`) and their exact strict ordering. -/

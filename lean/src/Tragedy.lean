@@ -168,7 +168,7 @@ theorem harsher_punishment_real :
      ∀ k, (fun i => cyclicStrat (R := Real) i (List.replicate k false)) = pureMixed (allC 3)) :=
   harsher_punishment_sustains_cooperation (R := Real)
 
-/-- Concrete instantiation of the full Table 2 Tragedy Index verification over `Real`. -/
+/-- Concrete instantiation of the full Table 3 Tragedy Index verification over `Real`. -/
 theorem table2_real :
     let ιHockey := TragedyIndex.tragedyIndex (R := Real) .Low .Low .Low .Low .Medium
     let ιPubGood := TragedyIndex.tragedyIndex (R := Real) .Medium .Low .Low .Medium .Medium
@@ -220,7 +220,7 @@ end RealWitnesses
 #print axioms symmetric_welfare_ratio
 #print axioms three_player_uniform_not_C3
 
--- Section 3.6 & Table 2: Tragedy Index (existence of 5th roots + all arithmetic)
+-- Section 3.6 & Table 3: Tragedy Index (existence of 5th roots + all arithmetic)
 #print axioms TragedyIndex.exists_unique_fifth_root
 #print axioms TragedyIndex.product_of_intensities
 #print axioms TragedyIndex.absent_gives_zero

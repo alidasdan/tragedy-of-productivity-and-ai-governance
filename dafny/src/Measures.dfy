@@ -9,7 +9,7 @@
 //  characterized by that equation (predicate IsIndex), and each printed value
 //  is checked as a rounding:  (v - 1/2)^5 <= 10^S < (v + 1/2)^5.
 //
-//    * every Index value in Table 2, and the illustrative profile (H,H,H,H,E)
+//    * every Index value in Table 3, and the illustrative profile (H,H,H,H,E)
 //    * five Mediums give exactly 100
 //    * one grade up multiplies the Index by a factor between 1.58 and 1.59
 //    * equal grade sums give equal Indexes; a larger sum gives a larger Index
@@ -184,7 +184,7 @@ lemma IndexBetween(x: real, S: nat, lo: real, hi: real)
 }
 
 // -----------------------------------------------------------------------------
-//  Table 2.
+//  Table 3.
 // -----------------------------------------------------------------------------
 
 datatype Grade = Low | Medium | High | Extreme
@@ -285,7 +285,7 @@ lemma {:fuel Pow10, 0} ProductOfIntensities(c1: Grade, c2: Grade, c3: Grade, c4:
   ProductChain(g1, g2, g3, g4, g5, p2, p3, p4, p5);
 }
 
-// The grade sums of the ten rows of Table 2 and of the illustrative profile.
+// The grade sums of the ten rows of Table 3 and of the illustrative profile.
 lemma Table2_GradeSums()
   ensures GradeSum(Medium, Medium, Medium, Medium, Medium) == 10      // Commons
   ensures GradeSum(Low, Extreme, High, Extreme, High) == 15           // Security
