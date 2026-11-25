@@ -286,7 +286,7 @@ lemma {:fuel Pow10, 0} ProductOfIntensities(c1: Grade, c2: Grade, c3: Grade, c4:
 }
 
 // The grade sums of the ten rows of Table 3 and of the illustrative profile.
-lemma Table2_GradeSums()
+lemma IndexTable_GradeSums()
   ensures GradeSum(Medium, Medium, Medium, Medium, Medium) == 10      // Commons
   ensures GradeSum(Low, Extreme, High, Extreme, High) == 15           // Security
   ensures GradeSum(Extreme, High, High, Medium, High) == 15           // Bank Runs
@@ -303,7 +303,7 @@ lemma Table2_GradeSums()
 }
 
 // Exact values: grade sums 10 and 15.
-lemma Table2_Exact()
+lemma IndexTable_Exact()
   ensures IsIndex(100.0, 10)      // Commons; "five conditions all rated Medium give 100"
   ensures IsIndex(1000.0, 15)     // Security, Bank Runs, Climate Change
 {
@@ -332,7 +332,7 @@ lemma FifthPowers()
 }
 
 // Rounded values: v - 1/2 <= Index < v + 1/2 for the printed v.
-lemma Table2_Rounded(x: real, S: nat)
+lemma IndexTable_Rounded(x: real, S: nat)
   requires IsIndex(x, S)
   ensures S == 11 ==> 157.5 <= x < 158.5        // Space Debris     158
   ensures S == 13 ==> 397.5 <= x < 398.5        // Antibiotics      398
@@ -345,7 +345,7 @@ lemma Table2_Rounded(x: real, S: nat)
   ensures S == 15 ==> x == 1000.0               // Security, Bank Runs, Climate Change  1,000
 {
   Pow10Values();
-  Table2_Exact();
+  IndexTable_Exact();
   FifthPowers();
   if S == 10 { IndexUnique(x, 100.0, 10); }
   if S == 15 { IndexUnique(x, 1000.0, 15); }
@@ -419,7 +419,7 @@ lemma OneExtremeFourLow(x: real)
   ensures 39.5 <= x < 40.5 && x < 100.0
   ensures (10000.0 + 10.0 + 10.0 + 10.0 + 10.0) / 5.0 == 2008.0
 {
-  Table2_Rounded(x, 8);
+  IndexTable_Rounded(x, 8);
 }
 
 // "If any dimension has intensity zero (Absent), the index is zero": the
@@ -433,7 +433,7 @@ lemma AbsentGivesZero(x: real)
 
 // The ranking of Section 3.6: AI governance has the highest composite score
 // among the cases assessed.
-lemma Table2_Ranking(ai: real, next: real, prod: real, anti: real, pub: real, helmets: real,
+lemma IndexTable_Ranking(ai: real, next: real, prod: real, anti: real, pub: real, helmets: real,
                      debris: real, commons: real)
   requires IsIndex(ai, 18) && IsIndex(next, 15) && IsIndex(prod, 12) && IsIndex(anti, 13)
   requires IsIndex(pub, 8) && IsIndex(helmets, 6) && IsIndex(debris, 11) && IsIndex(commons, 10)

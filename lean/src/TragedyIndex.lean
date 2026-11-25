@@ -498,7 +498,7 @@ theorem indexOfSum_rounded {S v : Nat} (hv : 1 ≤ v)
 
 /-- **Section 3.6 (Exact multiples of 5):** Five Mediums (`S=10`) give exactly `100`,
     and `S=15` (Security, Bank Runs, Climate Change) gives exactly `1,000`. -/
-theorem table2_exact :
+theorem index_table_exact :
     tragedyIndex (R := R) .Medium .Medium .Medium .Medium .Medium = 100 ∧
     tragedyIndex (R := R) .Low .Extreme .High .Extreme .High = 1000 ∧
     tragedyIndex (R := R) .Extreme .High .High .Medium .High = 1000 ∧
@@ -642,7 +642,7 @@ theorem one_extreme_four_low :
     Public Goods `40`, Commons `100`, Space Debris `158`, Productivity `251`,
     Antibiotics `398`, Security/Bank Runs/Climate `1000`, illustrative current AI `1585`,
     Transformative AI Governance `3981`) and their exact strict ordering. -/
-theorem table2_all_values_and_ranking :
+theorem index_table_all_values_and_ranking :
     let ιHockey := tragedyIndex (R := R) .Low .Low .Low .Low .Medium
     let ιPubGood := tragedyIndex (R := R) .Medium .Low .Low .Medium .Medium
     let ιCommons := tragedyIndex (R := R) .Medium .Medium .Medium .Medium .Medium
@@ -685,7 +685,7 @@ theorem table2_all_values_and_ranking :
     (product_of_intensities (by decide) (by decide) (by decide) (by decide) (by decide)).2
   have hAI : ιAI = indexOfSum (R := R) 18 :=
     (product_of_intensities (by decide) (by decide) (by decide) (by decide) (by decide)).2
-  have hex := table2_exact (R := R)
+  have hex := index_table_exact (R := R)
   refine ⟨?_, ?_, hex.1, ?_, ?_, ?_, ⟨hex.2.1, hex.2.2.1, hex.2.2.2⟩, ?_, ?_, ?_⟩
   · rw [hH]; exact indexOfSum_rounded (by decide) (by decide) (by decide)
   · rw [hPG]; exact indexOfSum_rounded (by decide) (by decide) (by decide)

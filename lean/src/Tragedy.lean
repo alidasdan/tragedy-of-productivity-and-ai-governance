@@ -169,7 +169,7 @@ theorem harsher_punishment_real :
   harsher_punishment_sustains_cooperation (R := Real)
 
 /-- Concrete instantiation of the full Table 3 Tragedy Index verification over `Real`. -/
-theorem table2_real :
+theorem index_table_real :
     let ιHockey := TragedyIndex.tragedyIndex (R := Real) .Low .Low .Low .Low .Medium
     let ιPubGood := TragedyIndex.tragedyIndex (R := Real) .Medium .Low .Low .Medium .Medium
     let ιCommons := TragedyIndex.tragedyIndex (R := Real) .Medium .Medium .Medium .Medium .Medium
@@ -193,7 +193,7 @@ theorem table2_real :
     (ιHockey < ιPubGood ∧ ιPubGood < ιCommons ∧ ιCommons < ιDebris ∧
      ιDebris < ιProd ∧ ιProd < ιAntib ∧ ιAntib < ιSec ∧
      ιSec < ιCurAI ∧ ιCurAI < ιAI) :=
-  TragedyIndex.table2_all_values_and_ranking (R := Real)
+  TragedyIndex.index_table_all_values_and_ranking (R := Real)
 
 end RealWitnesses
 
@@ -225,12 +225,12 @@ end RealWitnesses
 #print axioms TragedyIndex.product_of_intensities
 #print axioms TragedyIndex.absent_gives_zero
 #print axioms TragedyIndex.index_order_iff
-#print axioms TragedyIndex.table2_exact
+#print axioms TragedyIndex.index_table_exact
 #print axioms TragedyIndex.one_grade_up
 #print axioms TragedyIndex.ai_vs_next_highest
 #print axioms TragedyIndex.one_extreme_four_low
-#print axioms TragedyIndex.table2_all_values_and_ranking
-#print axioms table2_real
+#print axioms TragedyIndex.index_table_all_values_and_ranking
+#print axioms index_table_real
 
 -- Proposition 8 (prop:trigger): Full Textbook PPE & SPE + Harsher Punishments + Real Witnesses
 #print axioms pub_osdp

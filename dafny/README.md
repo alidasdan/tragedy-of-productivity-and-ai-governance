@@ -44,7 +44,7 @@ an equivalence and each direction is proved.
 | After Proposition 8: without the floor, harsher punishments may sustain cooperation where the trigger arrangement does not | `HarsherPunishment.dfy` | `HarsherPunishmentSustainsCooperation` | example (three players, due to Codex) |
 | After Proposition 8: negative externalities give the floor | `Games.dfy`, `PublicMonitoring.dfy` | `NegativeExternalitiesGiveFloor`, `ExternalitiesGiveDefectorFloor` | implication |
 | Section 3.6: a larger surplus makes the inequality easier | `PublicMonitoring.dfy` | `LargerSurplusEasier` | implication |
-| Section 3.6 and Table 3: the Index equals ten to the average grade; every printed Index value; one grade is a factor of about 1.58; AI governance about four times the next cases; one Extreme with four Lows; Absent gives zero; ranking | `Measures.dfy` | `ProductOfIntensities`, `Table2_GradeSums`, `Table2_Exact`, `Table2_Rounded`, `OneGradeUp`, `AIAgainstNextHighest`, `OneExtremeFourLow`, `AbsentGivesZero`, `IndexOrder`, `Table2_Ranking` | arithmetic |
+| Section 3.6 and Table 3: the Index equals ten to the average grade; every printed Index value; one grade is a factor of about 1.58; AI governance about four times the next cases; one Extreme with four Lows; Absent gives zero; ranking | `Measures.dfy` | `ProductOfIntensities`, `IndexTable_GradeSums`, `IndexTable_Exact`, `IndexTable_Rounded`, `OneGradeUp`, `AIAgainstNextHighest`, `OneExtremeFourLow`, `AbsentGivesZero`, `IndexOrder`, `IndexTable_Ranking` | arithmetic |
 | Section 3.7: symmetric two-player game, C3 and C4 iff T > R > P > S | `Theorem7cd.dfy` | `TwoPlayerPDOrdering` | both |
 | Section 3.7: Price of Anarchy example (ratio 3, PoA 5); lost fraction 1 - 1/PoA; R/P; tau = G/v; tau < 1 is not enough | `Measures.dfy` | `PriceOfAnarchyExample`, `PriceOfAnarchyMixed`, `FractionLost`, `SymmetricWelfareRatio`, `TauIsGainOverSurplus`, `TauBelowOneIsNotEnough` | arithmetic |
 | Section 4.2: the displayed formula for g_i(x) | `ProductivityAlgebra.dfy` | `GainDisplayed`, `GainSign` | identity |
@@ -86,7 +86,7 @@ Each control is therefore paired with a proved lemma that refutes it:
 | NC12 tau falls with n | `TauIncreasing` |
 | NC13 cooperation maximizes welfare in the PoA example | `PriceOfAnarchyExample` |
 | NC14 one grade doubles the Index | `OneGradeUp` |
-| NC15 a wrong Index value | `Table2_Rounded` |
+| NC15 a wrong Index value | `IndexTable_Rounded` |
 | NC16 the large firm of Example 10 gains by expanding alone | `ExampleExtremeGains` |
 
 ## Statement audit: is each result proved as stated?

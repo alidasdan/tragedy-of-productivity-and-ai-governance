@@ -157,7 +157,7 @@ lemma NC15_WrongIndex(x: real)
   requires IsIndex(x, 18)
   ensures 3999.5 <= x < 4000.5
 {
-  Table2_Rounded(x, 18);
+  IndexTable_Rounded(x, 18);
 }
 
 // NC16.  In Example 10 the larger firm gains by expanding when its rival

@@ -40,14 +40,15 @@ differently and number the results differently; the paper's Remark
 | Example 10: uniqueness without dominance | `ProductivityExample.dfy`: `Example10` | `Productivity.lean`: `example_two_firm` |
 | Corollary 11: equal output per hour | `ProductivityCorollary.dfy`: `Corollary11` | `Productivity.lean`: `cor_equal_productivity`, `cor_equal_productivity_max` |
 | Proposition 12: universal restraint Pareto-dominates universal expansion for firms and workers | `ProductivityModel.dfy`: `Prop12` | `Productivity.lean`: `prop_pareto_productivity` |
-| Tragedy Index (Section 3.6, Table 3): the formula and every printed value | `Measures.dfy`: `Table2_Exact`, `Table2_Rounded`, `Table2_Ranking` | `TragedyIndex.lean`: `table2_all_values_and_ranking` |
+| Tragedy Index (Section 3.6, Table 3): the formula and every printed value | `Measures.dfy`: `IndexTable_Exact`, `IndexTable_Rounded`, `IndexTable_Ranking` | `TragedyIndex.lean`: `index_table_all_values_and_ranking` |
 | Game-theoretic measures (Section 3.7) and the numerical illustrations of Section 4.2 | `Measures.dfy`, `Theorem7cd.dfy`, `ProductivityCorollary.dfy` | `StageGame.lean`, `Productivity.lean` |
 
 The README of each directory gives the complete list, including the
 statements made in the text between the numbered results.
-The table of Index values is Table 3 of the paper. The lemmas and theorems
-about it have `Table2` or `table2` in their names because it was Table 2 when
-they were written.
+The table of Index values is Table 3 of the paper, which the proofs call the
+Index table, as the paper notes: the lemmas and theorems about it are named
+`IndexTable_...` in Dafny and `index_table_...` in Lean, so that their names
+do not depend on the number of the table.
 
 ## Running the proofs
 
